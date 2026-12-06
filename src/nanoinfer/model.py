@@ -76,9 +76,9 @@ class TransformerBlock:
         h = rms_norm(x, self.attn_norm, config.norm_eps)
 
         # Project Q, K, V
-        q = self.wq.forward(h).reshape(seq_len, config.n_heads, config.head_dim)
-        k = self.wk.forward(h).reshape(seq_len, config.n_kv_heads, config.head_dim)
-        v = self.wv.forward(h).reshape(seq_len, config.n_kv_heads, config.head_dim)
+        q: FloatArray = self.wq.forward(h).reshape(seq_len, config.n_heads, config.head_dim)
+        k: FloatArray = self.wk.forward(h).reshape(seq_len, config.n_kv_heads, config.head_dim)
+        v: FloatArray = self.wv.forward(h).reshape(seq_len, config.n_kv_heads, config.head_dim)
 
         # Apply RoPE at absolute token positions [start_pos, start_pos + seq_len)
         q = apply_rope(q, cos_table, sin_table, start_pos)

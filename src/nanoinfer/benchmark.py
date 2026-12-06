@@ -9,7 +9,7 @@ import numpy as np
 
 from nanoinfer.config import ModelConfig, get_preset
 from nanoinfer.model import TransformerModel
-from nanoinfer.quant import QuantMode
+from nanoinfer.quant import FloatArray, QuantMode
 from nanoinfer.sampler import SamplingParams
 
 
@@ -42,7 +42,7 @@ class BenchmarkReport:
     quant_results: list[QuantBenchRow]
 
 
-def _cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
+def _cosine_similarity(a: FloatArray, b: FloatArray) -> float:
     denom = float(np.linalg.norm(a) * np.linalg.norm(b))
     if denom == 0.0:
         return 1.0
